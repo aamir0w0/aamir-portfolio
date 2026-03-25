@@ -179,6 +179,13 @@ const INITIAL_DATA = {
     internship: "2-Month Internship at Ideoversity",
     currentJob: "Full Stack Developer at CFE Solutions",
   },
+  resume: {
+    title: "My Resume",
+    subtitle: "Download my latest resume to explore my experience, projects, technical skills, and certifications.",
+    file: "public/resume/Resume_2026.pdf",
+    previewTitle: "Muhammad Aamir Khalil Resume",
+    buttonText: "Download Resume",
+  },
   skills: [
     { name: "MongoDB", level: 85, icon: "fa-database", color: "#47A248" },
     { name: "Node.js", level: 88, icon: "fa-node-js", color: "#68A063" },
@@ -434,7 +441,7 @@ function Navbar({ section, setSection, isAdmin, setIsAdmin, data }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navItems = ["home", "about", "projects", "experience", "contact"];
+  const navItems = ["home", "about", "projects", "experience", "resume", "contact"];
 
   return (
     <nav style={{
@@ -765,6 +772,147 @@ function ExperienceSection({ data }) {
               </div>
             );
           })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── RESUME SECTION ──────────────────────────────────────────────────────────
+function ResumeSection({ data }) {
+  const r1 = useReveal();
+  const r2 = useReveal();
+
+  return (
+    <section style={{ padding: "100px 24px", position: "relative", zIndex: 1 }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <div ref={r1} className="reveal" style={{ textAlign: "center", marginBottom: 56 }}>
+          <div className="section-label"><i className="fa-solid fa-file-lines" /> Resume</div>
+          <h2 style={{ fontSize: "clamp(2rem,5vw,3.2rem)", fontWeight: 800, color: "#fff", marginBottom: 16 }}>
+            My <span className="gradient-text">Resume</span>
+          </h2>
+          <p style={{ color: "var(--muted)", fontSize: 15, maxWidth: 650, margin: "0 auto" }}>
+            {data.resume.subtitle}
+          </p>
+        </div>
+
+        <div
+          ref={r2}
+          className="reveal card-hover"
+          style={{
+            background: "var(--card)",
+            border: "1px solid var(--border)",
+            borderRadius: 18,
+            overflow: "hidden",
+          }}
+        >
+          <div
+            className="grid-1-mobile"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1.1fr 0.9fr",
+              gap: 0,
+            }}
+          >
+            <div
+              style={{
+                padding: "32px",
+                borderRight: "1px solid var(--border)",
+                background: "linear-gradient(135deg, rgba(0,245,255,0.04), rgba(124,58,237,0.04))",
+              }}
+            >
+              <div
+                style={{
+                  background: "rgba(255,255,255,0.03)",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  borderRadius: 16,
+                  padding: "18px",
+                  minHeight: 500,
+                }}
+              >
+                <iframe
+                  src={data.resume.file}
+                  title={data.resume.previewTitle}
+                  style={{
+                    width: "100%",
+                    height: "460px",
+                    border: "none",
+                    borderRadius: 12,
+                    background: "#fff",
+                  }}
+                />
+              </div>
+            </div>
+
+            <div style={{ padding: "32px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+              <div
+                style={{
+                  width: 64,
+                  height: 64,
+                  borderRadius: 16,
+                  background: "rgba(0,245,255,0.08)",
+                  border: "1px solid rgba(0,245,255,0.25)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  marginBottom: 24,
+                }}
+              >
+                <i className="fa-solid fa-file-arrow-down" style={{ color: "var(--cyan)", fontSize: 26 }} />
+              </div>
+
+              <h3 style={{ fontSize: 26, fontWeight: 800, color: "#fff", marginBottom: 14 }}>
+                {data.resume.title}
+              </h3>
+
+              <p style={{ color: "var(--muted)", fontSize: 15, lineHeight: 1.8, marginBottom: 28 }}>
+                Download my latest resume to explore my professional experience, technical skills,
+                certifications, and recent development projects.
+              </p>
+
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 28 }}>
+                {["React", "Full Stack", "Projects", "Experience", "Certificates"].map((item) => (
+                  <span
+                    key={item}
+                    style={{
+                      background: "rgba(255,255,255,0.04)",
+                      border: "1px solid rgba(255,255,255,0.08)",
+                      color: "rgba(255,255,255,0.6)",
+                      fontSize: 12,
+                      padding: "6px 12px",
+                      borderRadius: 6,
+                      fontFamily: "'JetBrains Mono',monospace",
+                    }}
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                <a
+                  href={data.resume.file}
+                  download
+                  className="btn-primary"
+                  style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}
+                >
+                  <i className="fa-solid fa-download" style={{ marginRight: 8 }} />
+                  {data.resume.buttonText}
+                </a>
+
+                <a
+                  href={data.resume.file}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-ghost"
+                  style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}
+                >
+                  <i className="fa-solid fa-eye" style={{ marginRight: 8 }} />
+                  View Resume
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1385,6 +1533,7 @@ export default function App() {
         {section === "about" && <AboutSection data={data} />}
         {section === "projects" && <ProjectsSection data={data} setSection={handleSetSection} />}
         {section === "experience" && <ExperienceSection data={data} />}
+        {section === "resume" && <ResumeSection data={data} />}
         {section === "contact" && <ContactSection data={data} />}
         <Footer setSection={handleSetSection} />
       </>
