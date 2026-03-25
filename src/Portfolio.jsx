@@ -210,7 +210,7 @@ const INITIAL_DATA = {
       tech: ["Node.js", "MongoDB", "React", "Express", "Tailwind CSS"],
       type: "collaborated",
       status: "deployed",
-      github: "#",
+      github: "https://github.com/aamir0w0/",
       live: "#",
       icon: "fa-chart-line",
       color: "#00f5ff",
@@ -221,10 +221,10 @@ const INITIAL_DATA = {
       title: "SmartPayment Solutions",
       description: "A secure, multi-gateway payment processing platform supporting various payment methods. Features real-time transaction monitoring, fraud detection, detailed financial reporting, and merchant dashboard.",
       tech: ["PHP", "MySQL", "JavaScript", "Stripe API", "Bootstrap"],
-      type: "collaborated",
+      type: "solo",
       status: "deployed",
-      github: "#",
-      live: "#",
+      github: "https://github.com/aamir0w0/smartpayment-solutions",
+      live: "https://smartpayment-solutions.vercel.app/",
       icon: "fa-credit-card",
       color: "#00ff88",
       featured: true,
@@ -236,8 +236,8 @@ const INITIAL_DATA = {
       tech: ["React", "Tailwind CSS", "Vite", "Font Awesome"],
       type: "solo",
       status: "deployed",
-      github: "#",
-      live: "#",
+      github: "https://github.com/aamir0w0/manchester-council",
+      live: "https://manchester-council.vercel.app/",
       icon: "fa-building-columns",
       color: "#7c3aed",
       featured: false,
@@ -249,8 +249,21 @@ const INITIAL_DATA = {
       tech: ["React", "Vite", "Tailwind CSS", "JavaScript"],
       type: "solo",
       status: "deployed",
-      github: "#",
-      live: "#",
+      github: "https://github.com/aamir0w0/",
+      live: "https://london-local.vercel.app/",
+      icon: "fa-map-location-dot",
+      color: "#C9A84C",
+      featured: false,
+    },
+    {
+      id: 6,
+      title: "Apex",
+      description: "Developed a modern and responsive website for Apex using React. Created interactive UI components, structured web pages efficiently, and supported database management tasks using MySQL/phpMyAdmin to maintain project data and functionality.",
+      tech: ["React", "Vite", "Tailwind CSS", "JavaScript"],
+      type: "collaborated",
+      status: "deployed",
+      github: "https://github.com/aamir0w0/",
+      live: "https://apexibf.com/",
       icon: "fa-map-location-dot",
       color: "#C9A84C",
       featured: false,
@@ -261,7 +274,7 @@ const INITIAL_DATA = {
       id: 1,
       role: "Full Stack Developer",
       company: "CFE Solutions",
-      period: "2024 – Present",
+      period: "JAN 2026 – Present",
       type: "job",
       description: "Building and maintaining full-stack web applications using MongoDB, Node.js, PHP, and MySQL. Working on client projects across various industries, delivering scalable and performant solutions.",
       icon: "fa-briefcase",
@@ -271,7 +284,7 @@ const INITIAL_DATA = {
       id: 2,
       role: "Full Stack Web Development Intern",
       company: "Ideoversity",
-      period: "2023 · 2 Months",
+      period: "2025 · 2 Months",
       type: "internship",
       description: "Completed an intensive 2-month internship working on real-world projects. Gained hands-on experience with MERN stack development, RESTful APIs, and agile development workflows.",
       icon: "fa-laptop-code",
@@ -281,7 +294,7 @@ const INITIAL_DATA = {
       id: 3,
       role: "BS Software Engineering",
       company: "University",
-      period: "2020 – 2024",
+      period: "2021 – 2025",
       type: "education",
       description: "Bachelor's degree in Software Engineering covering data structures, algorithms, database systems, software architecture, web development, and project management.",
       icon: "fa-graduation-cap",
@@ -291,7 +304,7 @@ const INITIAL_DATA = {
       id: 4,
       role: "Full Stack Web Development",
       company: "Certificate Course",
-      period: "2023",
+      period: "2025",
       type: "certificate",
       description: "Completed a comprehensive full-stack web development certification covering modern JavaScript, React, Node.js, Express, MongoDB, and deployment workflows.",
       icon: "fa-certificate",
@@ -299,9 +312,9 @@ const INITIAL_DATA = {
     },
   ],
   contact: {
-    email: "aamir@example.com",
+    email: "aamirkhalil034@gmail.com",
     github: "github.com/aamir0w0",
-    linkedin: "linkedin.com/in/aamir",
+    linkedin: "https://www.linkedin.com/in/muhammad-aamir-khalil-67484a20b",
     location: "Pakistan",
   },
 };
@@ -490,7 +503,7 @@ function Navbar({ section, setSection, isAdmin, setIsAdmin, data }) {
 
 // ─── HERO SECTION ────────────────────────────────────────────────────────────
 function HeroSection({ data, setSection }) {
-  const typed = useTypewriter(["Full Stack Developer", "MongoDB Expert", "Node.js Developer", "PHP & MySQL Dev", "React Developer"], 80);
+  const typed = useTypewriter(["Full Stack Developer", "Familiar with MongoDB", "React Developer", "Working knowledge of MySQL and phpMyAdmin"], 80);
 
   return (
     <section style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "100px 24px 60px", position: "relative" }}>
@@ -534,12 +547,6 @@ function HeroSection({ data, setSection }) {
               {tech}
             </span>
           ))}
-        </div>
-
-        {/* Scroll indicator */}
-        <div style={{ marginTop: 80, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, color: "var(--muted)", fontSize: 11, letterSpacing: "0.15em", textTransform: "uppercase" }}>
-          <div style={{ width: 1, height: 48, background: "linear-gradient(to bottom, transparent, var(--cyan))", marginBottom: 4 }} />
-          Scroll Down
         </div>
       </div>
     </section>
