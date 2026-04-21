@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-
+import emailjs from '@emailjs/browser';
 // ─── GLOBAL STYLES ───────────────────────────────────────────────────────────
 const GlobalStyles = () => (
   <>
@@ -265,16 +265,43 @@ const INITIAL_DATA = {
     {
       id: 6,
       title: "Apex",
-      description: "Developed a modern and responsive website for Apex using React. Created interactive UI components, structured web pages efficiently, and supported database management tasks using MySQL/phpMyAdmin to maintain project data and functionality.",
+      description: "Developed a modern and responsive website for Apex using React. Created interactive UI components and supported database management tasks using MySQL/phpMyAdmin.",
       tech: ["React", "Vite", "Tailwind CSS", "JavaScript"],
       type: "collaborated",
       status: "deployed",
       github: "https://github.com/aamir0w0/",
       live: "https://apexibf.com/",
-      icon: "fa-map-location-dot",
+      icon: "fa-globe", // 🌐 website
       color: "#C9A84C",
       featured: false,
     },
+    {
+      id: 7,
+      title: "Royal Catering",
+      description: "A dynamic catering management system built with PHP and MySQL. It allows package selection, event customization, and real-time cost calculation.",
+      tech: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
+      type: "solo", // ✅ fixed
+      status: "live on company server",
+      github: "https://github.com/aamir0w0/",
+      live: "https://zeeshanr157.sg-host.com/index.php",
+      icon: "fa-utensils", // 🍽️ catering related
+      color: "#C9A84C",
+      featured: true, // ⭐ make this featured (recommended)
+    },
+    {
+      id: 8,
+      title: "AMW-Works Website",
+      description: "A modern React-based website with responsive UI, smooth navigation, and optimized performance.",
+      tech: ["React", "Tailwind CSS", "JavaScript"], // ✅ fixed
+      type: "solo", // ✅ fixed
+      status: "deployed on vercel",
+      github: "https://github.com/aamir0w0/",
+      live: "https://amw-works.vercel.app/",
+      icon: "fa-code", // 💻 dev project
+      color: "#C9A84C",
+      featured: true, // ⭐ highlight it
+    }
+
   ],
   experience: [
     {
@@ -925,11 +952,26 @@ function ContactSection({ data }) {
   const [sent, setSent] = useState(false);
   const r1 = useReveal();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSent(true);
-    setForm({ name: "", email: "", message: "" });
-    setTimeout(() => setSent(false), 4000);
+
+    try {
+      await emailjs.send(
+        'service_b3im1o4',    // from EmailJS dashboard
+        'template_0zucnmj',   // from EmailJS dashboard
+        {
+          from_name: form.name,
+          from_email: form.email,
+          message: form.message,
+        },
+        'O37Ws6WgZ4PX52xQs'     // from EmailJS dashboard
+      );
+
+      setSent(true);           // you already have this state
+      setForm({ name: '', email: '', message: '' });
+    } catch (error) {
+      alert('Failed to send message. Please try again.');
+    }
   };
 
   const inputStyle = {
