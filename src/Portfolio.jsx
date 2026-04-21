@@ -182,7 +182,7 @@ const INITIAL_DATA = {
   resume: {
     title: "My Resume",
     subtitle: "Download my latest resume to explore my experience, projects, technical skills, and certifications.",
-    file: "public/resume/Resume_2026.pdf",
+    file: "/Resume_2026.pdf",
     previewTitle: "Muhammad Aamir Khalil Resume",
     buttonText: "Download Resume",
   },
